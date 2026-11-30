@@ -1,0 +1,40 @@
+public class Test
+{
+	int Foo = 1;
+
+	public static bool Run()
+	{
+		int[3] a;
+		a[0] = 15;
+		a[1] = 5;
+		a[2] = 10;
+		int sum = 0;
+		foreach (int i in a)
+			sum += i;
+
+		byte[1] ba;
+		ba[0] = 200;
+		foreach (byte i in ba)
+			sum += i;
+
+		Test()[2] oa;
+		foreach (Test t in oa) {
+			Test p = t;
+			sum += t.Foo + p.Foo;
+		}
+
+		Test?[2] pa;
+		pa[0] = oa[0];
+		pa[1] = oa[1];
+		foreach (Test? t in pa)
+			sum += t.Foo;
+
+		string[2] sa;
+		sa[0] = "foo";
+		sa[1] = "quux";
+		foreach (string s in sa)
+			sum += s.Length;
+
+		return sum == 30 + 200 + 4 + 2 + 7;
+	}
+}

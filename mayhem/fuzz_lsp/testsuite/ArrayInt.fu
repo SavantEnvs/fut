@@ -1,0 +1,13 @@
+public static class Test
+{
+	public static bool Run()
+	{
+		int[3] a;
+		a[1] = 100_000;
+		a[2] = a[1];
+		int[2] b;
+		b[0] = 1;
+		int c = a[b[0]++];
+		return a[1] == 100_000 && a[2] == 100_000 && c == 100_000;
+	}
+}

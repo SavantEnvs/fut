@@ -1,0 +1,9 @@
+project: savantenvs/fut
+target: fuzz_gen_py_swift
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_gen_py_swift/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_gen_py_swift
+    libfuzzer: true
+    timeout: 10

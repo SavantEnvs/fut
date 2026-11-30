@@ -1,0 +1,9 @@
+project: savantenvs/fut
+target: fuzz_gen_java
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_gen_java/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_gen_java
+    libfuzzer: true
+    timeout: 10

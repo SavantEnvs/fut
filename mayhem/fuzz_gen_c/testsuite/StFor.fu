@@ -1,0 +1,23 @@
+public static class Test
+{
+	public static bool Run()
+	{
+		int s = 0;
+		for (int i = 0; i < 5; i++)
+			s += i;
+
+		int t = 0;
+		for (int i = 0; i <= 5; i++)
+			t += i;
+
+		int u = 0;
+		for (int i = 0; i < 5; )
+			u += i++;
+
+		int v = 0;
+		for (int i = 0; i <= 5; ) //FAIL: py TODO
+			v += i++;
+
+		return s == 10 && t == 15 && u == 10 && v == 15;
+	}
+}

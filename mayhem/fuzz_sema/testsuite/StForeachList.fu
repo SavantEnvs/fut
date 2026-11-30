@@ -1,0 +1,57 @@
+public class Test
+{
+	int Foo;
+
+	public static bool Run()
+	{
+		List<int>() list; //FAIL: cl
+		list.Add(15);
+		list.Add(5);
+		list.Add(10);
+		int sum = 0;
+		foreach (int i in list)
+			sum += i;
+
+		List<byte>() byl;
+		byl.Add(200);
+		foreach (byte b in byl)
+			sum += b;
+
+		List<string>() spl;
+		spl.Add("foo");
+		spl.Add("s");
+		foreach (string s in spl)
+			sum += s.Length;
+
+		List<string()>() ssl;
+		ssl.Add("bar");
+		ssl.Add("ek");
+		foreach (string s in ssl)
+			sum += s.Length;
+
+		List<bool>() bl;
+		bl.Add(true);
+		bl.Add(false);
+		foreach (bool b in bl)
+			if (!b)
+				sum++;
+
+		List<Test()>() ol;
+		ol.Add();
+		ol[0].Foo = 5;
+		ol.Add();
+		ol[1].Foo = 10;
+		foreach (Test inline in ol)
+			sum += inline.Foo;
+
+		List<Test#>() dl;
+		dl.Add(new Test());
+		dl[0].Foo = 7;
+		dl.Add(new Test());
+		dl[1].Foo = 3;
+		foreach (Test d in dl)
+			sum += d.Foo;
+
+		return sum == 30 + 200 + 4 + 5 + 1 + 15 + 10;
+	}
+}
