@@ -1,0 +1,10 @@
+public static class Test
+{
+	public static bool Run()
+	{
+		int ci = 'Ć';
+		int beer = '🍺';
+		return ci == 0x106
+			&& beer == 0x1f37a;
+	}
+}

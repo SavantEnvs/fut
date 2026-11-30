@@ -1,0 +1,71 @@
+abstract class Animal
+{
+	internal string? Name;
+	internal virtual void MakeSound()
+	{
+	}
+}
+
+class Cat : Animal
+{
+}
+
+class Lion : Cat
+{
+}
+
+class Dog : Animal
+{
+}
+
+class Cow : Animal
+{
+}
+
+public static class Test
+{
+	static bool IsCat(Animal? a)
+	{
+		switch (a == null ? null : a) { //FAIL: c cl
+		case null:
+			if (a == null)
+				return false;
+			break;
+		case Cow: //FAIL: java 21 --enable-preview
+		case Dog:
+			if (a == null)
+				break;
+			switch (a) {
+			case Dog:
+				break;
+			default:
+				return false;
+			}
+			return false;
+		case Cat c:
+			return c.Name == "Simba";
+		default:
+			if (a == null)
+				break;
+			return false;
+		}
+		return false;
+	}
+
+	static bool IsDynamicCat(Animal#? a)
+	{
+		switch (a == null ? null : a) {
+		case Cat# c:
+			return c.Name == "Simba";
+		default:
+			return false;
+		}
+	}
+
+	public static bool Run()
+	{
+		Lion() l;
+		l.Name = "Simba";
+		return IsCat(l) && IsDynamicCat(new Cat { Name = "Simba" });
+	}
+}

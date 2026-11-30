@@ -1,0 +1,27 @@
+public static class Test
+{
+	public static bool Run()
+	{
+		Console.WriteLine("Hello");
+		string s = "World";
+		Console.WriteLine(s);
+		Console.WriteLine();
+		int i = 42;
+		Console.WriteLine(i);
+		Console.WriteLine($"i={i:X}");
+		Console.WriteLine($"i={i:X}={i}");
+		nint n = 10;
+		Console.WriteLine(n);
+		Console.WriteLine($"n={n}");
+		long l = 5;
+		Console.WriteLine(l);
+		Console.WriteLine($"l={l}");
+		byte[2] ba;
+		ba[0] = 33;
+		Console.WriteLine(ba[0]);
+		Console.WriteLine($"ba[0]={ba[0]}");
+		int one = 1;
+		Console.WriteLine(int.MinValue << one);
+		return true;
+	}
+}
