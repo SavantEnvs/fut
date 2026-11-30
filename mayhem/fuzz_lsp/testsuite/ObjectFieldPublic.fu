@@ -1,0 +1,23 @@
+enum Season
+{
+	Spring,
+	Summer,
+	Fall,
+	Winter
+}
+
+public class Foo
+{
+	public long Bar;
+	Season Fav;
+}
+
+public static class Test
+{
+	public static bool Run()
+	{
+		Foo() o;
+		o.Bar = 42;
+		return o.Bar == 42;
+	}
+}

@@ -1,0 +1,8 @@
+public static class Test
+{
+	public static bool Run()
+	{
+		int i = 0xfoo; //ERROR: Invalid integer
+		return true;
+	}
+}

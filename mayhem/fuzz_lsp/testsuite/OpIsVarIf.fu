@@ -1,0 +1,24 @@
+class Base
+{
+	protected virtual void Foo() { }
+}
+
+class Derived : Base
+{
+	internal bool Ok() => true;
+}
+
+public static class Test
+{
+	public static bool Run()
+	{
+		Derived() d;
+		Base!? b = d;
+		if (b != null)
+			if (b is Derived ro && !ro.Ok()) //FAIL: c swift cl TODO
+				return false;
+			else if (b is Derived! rw && rw.Ok())
+				return true;
+		return false;
+	}
+}

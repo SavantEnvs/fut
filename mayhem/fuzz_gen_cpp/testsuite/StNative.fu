@@ -1,0 +1,26 @@
+public static class Test
+{
+	public static bool Run()
+	{
+		int a;
+		a = 1;
+		native {a = 42;
+		}
+#if !PY
+		native {
+			/// didn't work
+		}
+#endif
+#if CS
+		native {
+			string s = $"{1}";
+		}
+#endif
+#if SWIFT
+		native {
+			[1, 2, 3].reduce(0) { $0 + $1 }
+		}
+#endif
+		return a == 42;
+	}
+}

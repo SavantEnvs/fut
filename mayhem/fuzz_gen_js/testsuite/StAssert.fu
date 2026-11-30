@@ -1,0 +1,28 @@
+public static class Test
+{
+	static bool Eq(int x, int y) => x == y;
+
+	static void Abort()
+	{
+		// it should be std::abort() in C++, not this
+	}
+
+	public static bool Run()
+	{
+		int i = 5;
+		string s = "foo";
+		assert i > 0;
+		assert i > 0, "i must be positive";
+		switch (i) {
+		case 5:
+			break;
+		case 42:
+			assert false, "NO!!!";
+		default:
+			assert false;
+		}
+		assert s == "foo";
+		assert Eq(i, 5);
+		return s == "foo" && Eq(i, 5);
+	}
+}

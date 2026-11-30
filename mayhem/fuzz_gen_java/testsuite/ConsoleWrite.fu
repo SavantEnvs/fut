@@ -1,0 +1,15 @@
+public static class Test
+{
+	public static bool Run()
+	{
+		bool write = true;
+		if (write)
+			Console.Write("Hello");
+		int i = 42;
+		Console.Write(i);
+		float f = 10.5;
+		Console.Write(f);
+		Console.Write($"i={i,-4:X} f={f:e}={f:F2}={f}$\n"); //FAIL: cl if no double support
+		return true;
+	}
+}

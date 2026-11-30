@@ -1,0 +1,33 @@
+public static class Test
+{
+	public static bool Run()
+	{
+		int one = 1;
+		string s = "1 + 2";
+		string() s1 = $"{s} == {one + 2}"; //FAIL: cl
+		string() s2 = $"\"`{{}}${one}$";
+		string() s3 = $"{one}";
+		string() s4 = $"{s3}";
+		long l = 42;
+		string() s5 = $"{l}";
+		float f = 10.5;
+		string() s6 = $"{f}";
+		double d = f;
+		string() s7 = $"{d}";
+		bool b = false;
+		string() s8 = $"{b ? 1 : 0}";
+		byte[1] ba;
+		ba[0] = 66;
+		string() s9 = $"{'A'}{ba[0]}";
+		return s1 == "1 + 2 == 3"
+			&& s2 == "\"`{}$1$"
+			&& s3 == "1"
+			&& s4 == "1"
+			&& s5 == "42"
+			&& s6 == "10.5"
+			&& s7 == "10.5"
+			&& s8 == "0"
+			&& s9 == "6566"
+			&& $"{{}}" == "{}";
+	}
+}
