@@ -27396,11 +27396,17 @@ void GenPy::writeNew(const FuReadWriteClassType * klass, FuPriority parent)
 	}
 }
 
-void GenPy::writeSlice(const FuExpr * startIndex, const FuExpr * length)
+void GenPy::startSlice(const FuExpr * startIndex)
 {
 	writeChar('[');
-	startIndex->accept(this, FuPriority::argument);
+	if (!startIndex->isLiteralZero())
+		startIndex->accept(this, FuPriority::argument);
 	writeChar(':');
+}
+
+void GenPy::writeSlice(const FuExpr * startIndex, const FuExpr * length)
+{
+	startSlice(startIndex);
 	if (length != nullptr)
 		writeAdd(startIndex, length);
 	writeChar(']');
@@ -27779,9 +27785,7 @@ void GenPy::writeCallExpr(const FuType * type, const FuExpr * obj, const FuMetho
 		(*args)[0]->accept(this, FuPriority::primary);
 		writeLine(".encode(\"utf8\")");
 		(*args)[1]->accept(this, FuPriority::primary);
-		writeChar('[');
-		(*args)[2]->accept(this, FuPriority::argument);
-		writeChar(':');
+		startSlice((*args)[2].get());
 		startAdd((*args)[2].get());
 		writeLine("len(fubytes)] = fubytes");
 		break;

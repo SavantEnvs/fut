@@ -28252,11 +28252,17 @@ export class GenPy extends GenPySwift
 		}
 	}
 
-	#writeSlice(startIndex, length)
+	#startSlice(startIndex)
 	{
 		this.writeChar(91);
-		startIndex.accept(this, FuPriority.ARGUMENT);
+		if (!startIndex.isLiteralZero())
+			startIndex.accept(this, FuPriority.ARGUMENT);
 		this.writeChar(58);
+	}
+
+	#writeSlice(startIndex, length)
+	{
+		this.#startSlice(startIndex);
 		if (length != null)
 			this.writeAdd(startIndex, length);
 		this.writeChar(93);
@@ -28633,9 +28639,7 @@ export class GenPy extends GenPySwift
 			args[0].accept(this, FuPriority.PRIMARY);
 			this.writeLine(".encode(\"utf8\")");
 			args[1].accept(this, FuPriority.PRIMARY);
-			this.writeChar(91);
-			args[2].accept(this, FuPriority.ARGUMENT);
-			this.writeChar(58);
+			this.#startSlice(args[2]);
 			this.startAdd(args[2]);
 			this.writeLine("len(fubytes)] = fubytes");
 			break;

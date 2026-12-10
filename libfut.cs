@@ -27441,11 +27441,17 @@ namespace Fusion
 			}
 		}
 
-		void WriteSlice(FuExpr startIndex, FuExpr? length)
+		void StartSlice(FuExpr startIndex)
 		{
 			WriteChar('[');
-			startIndex.Accept(this, FuPriority.Argument);
+			if (!startIndex.IsLiteralZero())
+				startIndex.Accept(this, FuPriority.Argument);
 			WriteChar(':');
+		}
+
+		void WriteSlice(FuExpr startIndex, FuExpr? length)
+		{
+			StartSlice(startIndex);
 			if (length != null)
 				WriteAdd(startIndex, length!);
 			WriteChar(']');
@@ -27821,9 +27827,7 @@ namespace Fusion
 				args[0].Accept(this, FuPriority.Primary);
 				WriteLine(".encode(\"utf8\")");
 				args[1].Accept(this, FuPriority.Primary);
-				WriteChar('[');
-				args[2].Accept(this, FuPriority.Argument);
-				WriteChar(':');
+				StartSlice(args[2]);
 				StartAdd(args[2]);
 				WriteLine("len(fubytes)] = fubytes");
 				break;
